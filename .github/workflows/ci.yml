@@ -1,0 +1,23 @@
+name: Mon CI
+
+on:
+  push:
+    branches: [ main, feature-readme, feature-test ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Construction & vérification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v4
+
+      - name: Vérification du contenu
+        run: |
+          echo "Félicitations, pipeline CI déclenché avec succès"
+          echo "Contenu du repo :"
+          ls -la
+          head -n 5 README.md || true
